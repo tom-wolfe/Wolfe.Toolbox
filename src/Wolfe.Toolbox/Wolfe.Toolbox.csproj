@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Wolfe.Toolbox</PackageId>
+    <Description>Small building blocks shared between projects.</Description>
+    <PackageTags>utils;toolsbox;result;error;union</PackageTags>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+</Project>
