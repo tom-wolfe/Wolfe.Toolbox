@@ -20,12 +20,7 @@ public sealed class Result<T> : Result<T>.IUnionMembers where T : notnull
 {
     internal Result(T value)
     {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
-        Value = value;
+        Value = ResultValue.Require(value);
         Errors = ErrorCollection.Empty;
     }
 

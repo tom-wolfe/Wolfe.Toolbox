@@ -17,13 +17,8 @@ public sealed class PartialResult<T> : PartialResult<T>.IUnionMembers where T : 
 {
     internal PartialResult(T value, ErrorCollection errors)
     {
-        if (value is null)
-        {
-            throw new ArgumentNullException(nameof(value));
-        }
-
         ArgumentNullException.ThrowIfNull(errors);
-        Value = value;
+        Value = ResultValue.Require(value);
         HasValue = true;
         Errors = errors;
     }
