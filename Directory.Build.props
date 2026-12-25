@@ -13,6 +13,7 @@
     <Version>0.1.0</Version>
     <AssemblyVersion>$(Version.Split('-')[0])</AssemblyVersion>
     <FileVersion>$(Version.Split('-')[0])</FileVersion>
+    <PackageIcon>icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/tom-wolfe/Wolfe.Toolbox</PackageProjectUrl>
@@ -26,6 +27,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)icon.png" Pack="true" PackagePath="/">
+      <Link>icon.png</Link>
+    </None>
     <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/">
       <Link>README.md</Link>
     </None>
