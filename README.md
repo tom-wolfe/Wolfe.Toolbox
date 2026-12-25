@@ -36,7 +36,7 @@ Both are unions, so the compiler checks that a `switch` covers every case:
 return result switch
 {
     Run run => run.Name,
-    ErrorCollection errors => errors[0].Message
+    ErrorCollection errors => errors.FirstError.Message
 };
 
 return partial switch
@@ -61,6 +61,8 @@ public async Task<Result<Accepted>> EnqueueAll()
     return errors.ToResult(Result.Accepted);
 }
 ```
+
+A query of errors becomes a result with `ToErrors()`, as in `return problems.Select(Describe).ToErrors();`.
 
 ### Kinds of error
 

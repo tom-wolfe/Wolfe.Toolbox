@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-25
+
+### Added
+
+- **The first error.** `ErrorCollection.FirstError`, for a caller that can act on only one.
+- **Errors from a query.** `ToErrors()` turns any sequence of errors into a collection that converts to a result.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added
@@ -12,4 +19,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Errors.** `Error` is a kind and a message, compared by value. `ErrorCollection` holds a result's errors, and `ErrorCollector` gathers them.
 - **Values for operations that have none.** `Success`, `Accepted`, `Created`, `Updated` and `Deleted`.
 
+[0.2.0]: https://github.com/tom-wolfe/Wolfe.Toolbox/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/tom-wolfe/Wolfe.Toolbox/releases/tag/v0.1.0
