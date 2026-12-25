@@ -50,4 +50,18 @@ public sealed class PartialResultTests
     [Fact]
     public void AFailureNeedsAnError() =>
         Should.Throw<ArgumentException>(() => { PartialResult<string> _ = ErrorCollection.Empty; });
+
+    [Fact]
+    public void ErrorsAreNeverTheValue()
+    {
+        // Each is an object to the compiler, so it converts to the result as its value.
+        object value = "value";
+        PartialResult<object> One(bool found) => found ? value : SampleErrors.Missing;
+        PartialResult<object> Several(bool found) => found ? value : new List<Error> { SampleErrors.Missing };
+
+        One(true).Value.ShouldBe("value");
+        Several(true).Value.ShouldBe("value");
+        Should.Throw<ArgumentException>(() => One(false));
+        Should.Throw<ArgumentException>(() => Several(false));
+    }
 }

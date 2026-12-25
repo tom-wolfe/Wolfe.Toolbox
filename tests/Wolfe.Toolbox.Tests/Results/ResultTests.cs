@@ -65,4 +65,18 @@ public sealed class ResultTests
 
         kind.ShouldBe(ErrorKind.Conflict);
     }
+
+    [Fact]
+    public void ErrorsAreNeverTheValue()
+    {
+        // Each is an object to the compiler, so it converts to the result as its value.
+        object value = "value";
+        Result<object> One(bool found) => found ? value : SampleErrors.Missing;
+        Result<object> Several(bool found) => found ? value : new List<Error> { SampleErrors.Missing };
+
+        One(true).Value.ShouldBe("value");
+        Several(true).Value.ShouldBe("value");
+        Should.Throw<ArgumentException>(() => One(false));
+        Should.Throw<ArgumentException>(() => Several(false));
+    }
 }
