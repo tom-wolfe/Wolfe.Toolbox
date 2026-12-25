@@ -30,6 +30,12 @@ public sealed class ErrorCollection : IReadOnlyList<Error>, IEquatable<ErrorColl
     /// </summary>
     public bool IsEmpty => _errors.IsEmpty;
 
+    /// <summary>
+    /// The first error found. Throws when empty.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">There are no errors.</exception>
+    public Error FirstError => IsEmpty ? throw new InvalidOperationException("There are no errors.") : _errors[0];
+
     /// <inheritdoc />
     public Error this[int index] => _errors[index];
 

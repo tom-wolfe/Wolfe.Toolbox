@@ -21,4 +21,16 @@ public sealed class ErrorCollectionTests
 
         errors.ShouldBeSameAs(ErrorCollection.Empty);
     }
+
+    [Fact]
+    public void TheFirstErrorIsTheOneFoundFirst()
+    {
+        ErrorCollection errors = [SampleErrors.Missing, SampleErrors.Busy];
+
+        errors.FirstError.ShouldBe(SampleErrors.Missing);
+    }
+
+    [Fact]
+    public void WithNoErrorsThereIsNoFirst() =>
+        Should.Throw<InvalidOperationException>(() => ErrorCollection.Empty.FirstError);
 }

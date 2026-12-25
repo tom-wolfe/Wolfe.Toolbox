@@ -71,6 +71,18 @@ public sealed class ReturnConversionTests
     }
 
     [Fact]
+    public void AQueryOfErrors()
+    {
+        string[] problems = ["one", "two"];
+
+        Result<string> Method() => problems.Select(Error.Failure).ToErrors();
+        PartialResult<string> Partial() => problems.Select(Error.Failure).ToErrors();
+
+        Method().Errors.ShouldBe([Error.Failure("one"), Error.Failure("two")]);
+        Partial().Errors.ShouldBe([Error.Failure("one"), Error.Failure("two")]);
+    }
+
+    [Fact]
     public void AnotherResultsErrors()
     {
         static Result<int> Read() => SampleErrors.Missing;
