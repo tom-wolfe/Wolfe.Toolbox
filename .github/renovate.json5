@@ -1,0 +1,28 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["config:recommended", "helpers:pinGitHubActionDigests"],
+  timezone: "Europe/London",
+
+  // A compromised release is usually caught within days, so nothing is taken
+  // until it is a week old. Security fixes are exempt: Renovate's defaults for
+  // vulnerabilityAlerts drop both this and the schedule.
+  minimumReleaseAge: "7 days",
+
+  packageRules: [
+    // One pull request a week. A new major is a migration, and gets its own.
+    {
+      matchPackageNames: ["*"],
+      matchUpdateTypes: ["minor", "patch", "pin", "pinDigest", "digest"],
+      groupName: "dependencies",
+      schedule: ["* * * * 1"],
+    },
+
+    // The package supports two majors of .NET on purpose, so a new one waits
+    // on the dependency dashboard until asked for.
+    {
+      matchPackageNames: ["dotnet-sdk"],
+      matchUpdateTypes: ["major"],
+      dependencyDashboardApproval: true,
+    },
+  ],
+}
