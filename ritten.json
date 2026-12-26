@@ -1,6 +1,9 @@
 {
   "workflow": "dotnet-package",
   "build": {
-    "project": "src/Wolfe.Toolbox/Wolfe.Toolbox.csproj"
+    "projects": [
+      "src/Wolfe.Toolbox/Wolfe.Toolbox.csproj",
+      "src/Wolfe.Toolbox.OpenApi/Wolfe.Toolbox.OpenApi.csproj"
+    ]
   }
 }

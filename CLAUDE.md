@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Wolfe.Toolbox is a NuGet package of small types shared by Tom's projects (Ritten, Wolfe.Lab). Ritten builds and releases it, as described in `ritten.json`.
+Wolfe.Toolbox is a set of NuGet packages of small types shared by Tom's projects (Ritten, Wolfe.Lab). Ritten builds and releases it, as described in `ritten.json`.
 
 ## Commands
 
@@ -16,7 +16,8 @@ dotnet test --filter-class "*ReturnConversionTests"  # one class
 ## Conventions
 
 - The version is in `Directory.Build.props`. A new version needs its own heading in `CHANGELOG.md`.
-- The package takes no dependencies, and targets net10.0 and net11.0. `Compatibility/UnionAttribute.cs` supplies what net10.0 lacks for unions.
+- `Wolfe.Toolbox` takes no dependencies. What needs one goes in a package of its own, named after it, as `Wolfe.Toolbox.OpenApi` is.
+- Every package targets net10.0 and net11.0, and all share one version. `Compatibility/UnionAttribute.cs` supplies what net10.0 lacks for unions.
 - `ErrorKind` is closed on purpose. New classifications belong on types derived from `Error`.
 - Returning a result must never need a cast. A new conversion gets a test in `ReturnConversionTests`, for both result types.
 - Every public member has an XML doc comment, and warnings are errors.

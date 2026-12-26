@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-26
+
+### Added
+
+- **Value objects in OpenAPI documents.** A new package, `Wolfe.Toolbox.OpenApi`, describes every [Vogen](https://github.com/SteveDunn/Vogen) value object as the type it wraps: in a body, a list, a dictionary, a route or a query. Turn it on with `AddValueObjectSchemas()`.
+
 ## [0.2.1] - 2026-12-25
 
 ### Fixed
@@ -25,6 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Errors.** `Error` is a kind and a message, compared by value. `ErrorCollection` holds a result's errors, and `ErrorCollector` gathers them.
 - **Values for operations that have none.** `Success`, `Accepted`, `Created`, `Updated` and `Deleted`.
 
+[0.3.0]: https://github.com/tom-wolfe/Wolfe.Toolbox/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/tom-wolfe/Wolfe.Toolbox/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/tom-wolfe/Wolfe.Toolbox/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/tom-wolfe/Wolfe.Toolbox/releases/tag/v0.1.0
