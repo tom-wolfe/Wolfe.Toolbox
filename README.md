@@ -2,6 +2,11 @@
 
 Small building blocks shared between projects.
 
+| Package | What it has |
+|---|---|
+| `Wolfe.Toolbox` | [Results and errors](#result-pattern), with no dependencies |
+| `Wolfe.Toolbox.OpenApi` | [Value objects in OpenAPI documents](#value-objects-in-openapi-documents), for ASP.NET Core |
+
 ## Result Pattern
 
 `Result<T>` represents a value `T`, or a collection of errors, while `PartialResult<T>` can also be both at the same time.
@@ -79,6 +84,16 @@ A query of errors becomes a result with `ToErrors()`, as in `return problems.Sel
 | `Unavailable` | 503 | yes |
 
 To carry more, such as a number or a source, derive from `Error` and read it back with `errors.OfType<NumberedError>()`. Any error at all makes a result unsuccessful, so a derived type cannot stand for a warning.
+
+## Value Objects in OpenAPI Documents
+
+ASP.NET Core cannot tell what a [Vogen](https://github.com/SteveDunn/Vogen) value object is written as. In a body its schema is empty, in a list or a dictionary it is missing, and in a route or a query it is always a string. `Wolfe.Toolbox.OpenApi` describes each as the type it wraps:
+
+```csharp
+builder.Services.AddOpenApi(options => options.AddValueObjectSchemas());
+```
+
+An `OrderId` that wraps a `Guid` is then a `string` with the format `uuid` everywhere. It covers every value object in the API, whichever assembly declares it, so there is nothing to register.
 
 ## Building
 

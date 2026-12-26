@@ -9,6 +9,12 @@
     <File Path="global.json" />
     <File Path="ritten.json" />
   </Folder>
-  <Project Path="src/Wolfe.Toolbox/Wolfe.Toolbox.csproj" />
-  <Project Path="tests/Wolfe.Toolbox.Tests/Wolfe.Toolbox.Tests.csproj" />
+  <Folder Name="/core/">
+    <Project Path="src/Wolfe.Toolbox/Wolfe.Toolbox.csproj" />
+    <Project Path="tests/Wolfe.Toolbox.Tests/Wolfe.Toolbox.Tests.csproj" />
+  </Folder>
+  <Folder Name="/openapi/">
+    <Project Path="src/Wolfe.Toolbox.OpenApi/Wolfe.Toolbox.OpenApi.csproj" />
+    <Project Path="tests/Wolfe.Toolbox.OpenApi.Tests/Wolfe.Toolbox.OpenApi.Tests.csproj" />
+  </Folder>
 </Solution>
