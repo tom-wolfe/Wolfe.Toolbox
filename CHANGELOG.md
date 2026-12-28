@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Running a process on the app's own terminal.** `ProcessStartInfo.RunAttached()` returns its exit code, and waits for it to stop on Ctrl+C.
 - **Opening the browser.** `SystemBrowser.Open()` opens a web address, or asks the user to when it cannot.
 - **Enum values in lower case.** `UseLowerCaseValues()` offers an option's or argument's values that way in help and completions.
+- **Spectre consoles that suit a pipe.** A new package, `Wolfe.Toolbox.Spectre`. `ConsoleFactory.Create()` makes a console that doesn't wrap redirected output at 80 columns, and follows `COLUMNS` and `NO_COLOR`.
+- **Asking for approval.** `RequestApproval()` takes only a whole `yes`, and says when there is nobody to ask.
 
 ## [0.4.0] - 2026-12-28
 
