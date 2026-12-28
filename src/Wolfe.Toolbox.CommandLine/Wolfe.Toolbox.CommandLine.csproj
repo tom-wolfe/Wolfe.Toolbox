@@ -11,4 +11,8 @@
     <PackageReference Include="System.CommandLine" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Wolfe.Toolbox\Wolfe.Toolbox.csproj" />
+  </ItemGroup>
+
 </Project>
