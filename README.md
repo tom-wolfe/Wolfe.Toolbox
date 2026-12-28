@@ -7,6 +7,7 @@ Small building blocks shared between projects.
 | `Wolfe.Toolbox` | [Results and errors](#result-pattern), with no dependencies |
 | `Wolfe.Toolbox.CommandLine` | [Command-line helpers](#command-line-helpers) and [shell tab completion](#shell-tab-completion), for System.CommandLine |
 | `Wolfe.Toolbox.OpenApi` | [Value objects in OpenAPI documents](#value-objects-in-openapi-documents), for ASP.NET Core |
+| `Wolfe.Toolbox.Spectre` | [Consoles and approval prompts](#spectre-consoles), for Spectre.Console |
 
 ## Result Pattern
 
@@ -159,6 +160,32 @@ builder.Services.AddOpenApi(options => options.AddValueObjectSchemas());
 ```
 
 An `OrderId` that wraps a `Guid` is then a `string` with the format `uuid` everywhere. It covers every value object in the API, whichever assembly declares it, so there is nothing to register.
+
+## Spectre Consoles
+
+[Spectre.Console](https://github.com/spectreconsole/spectre.console) wraps output at 80 columns when it goes to a pipe, a file or a CI log. `Wolfe.Toolbox.Spectre` creates consoles that don't:
+
+```csharp
+AnsiConsole.Console = ConsoleFactory.Create(Console.Out);
+var errors = ConsoleFactory.Create(Console.Error);
+```
+
+- A `Rule` keeps to 80 columns when redirected. Anything else told to expand fills a very wide line, so give it a width.
+- `COLUMNS` sets the width.
+- `NO_COLOR` turns off all styling, bold included. Pass `color: false` to do the same for a `--no-color` option.
+
+Ask before doing something that can't be undone. Only a whole `yes` approves:
+
+```csharp
+switch (await console.RequestApproval("Delete the database?", ct))
+{
+    case Approval.Approved: break;
+    case Approval.Declined: return Declined();
+    case Approval.Unavailable: return NobodyToAsk("--yes");
+}
+```
+
+`Unavailable` means nobody is at a terminal, so nothing was asked.
 
 ## Building
 

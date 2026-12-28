@@ -21,4 +21,8 @@
     <Project Path="src/Wolfe.Toolbox.OpenApi/Wolfe.Toolbox.OpenApi.csproj" />
     <Project Path="tests/Wolfe.Toolbox.OpenApi.Tests/Wolfe.Toolbox.OpenApi.Tests.csproj" />
   </Folder>
+  <Folder Name="/spectre/">
+    <Project Path="src/Wolfe.Toolbox.Spectre/Wolfe.Toolbox.Spectre.csproj" />
+    <Project Path="tests/Wolfe.Toolbox.Spectre.Tests/Wolfe.Toolbox.Spectre.Tests.csproj" />
+  </Folder>
 </Solution>

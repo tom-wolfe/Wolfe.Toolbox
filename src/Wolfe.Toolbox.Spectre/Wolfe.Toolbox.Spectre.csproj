@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Wolfe.Toolbox.Spectre</PackageId>
+    <Description>Provides helpers for Spectre.Console: consoles that behave when redirected, and approval prompts.</Description>
+    <PackageTags>spectre;console;terminal;cli;prompt</PackageTags>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Wolfe.Toolbox.Spectre.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Spectre.Console" />
+  </ItemGroup>
+
+</Project>
