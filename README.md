@@ -5,7 +5,7 @@ Small building blocks shared between projects.
 | Package | What it has |
 |---|---|
 | `Wolfe.Toolbox` | [Results and errors](#result-pattern), with no dependencies |
-| `Wolfe.Toolbox.CommandLine` | [Shell tab completion](#shell-tab-completion), for System.CommandLine |
+| `Wolfe.Toolbox.CommandLine` | [Command-line helpers](#command-line-helpers) and [shell tab completion](#shell-tab-completion), for System.CommandLine |
 | `Wolfe.Toolbox.OpenApi` | [Value objects in OpenAPI documents](#value-objects-in-openapi-documents), for ASP.NET Core |
 
 ## Result Pattern
@@ -85,6 +85,36 @@ A query of errors becomes a result with `ToErrors()`, as in `return problems.Sel
 | `Unavailable` | 503 | yes |
 
 To carry more, such as a number or a source, derive from `Error` and read it back with `errors.OfType<NumberedError>()`. Any error at all makes a result unsuccessful, so a derived type cannot stand for a warning.
+
+## Command-Line Helpers
+
+A command can return a [result](#result-pattern). Its errors go to standard error, one to a line, and it exits with 1:
+
+```csharp
+command.SetResultAction(async (parseResult, ct) => await runs.Delete(parseResult.GetRequiredValue(id), ct));
+```
+
+Return a `Result<Success>` to exit with 0, or a `Result<int>` to choose the exit code. Don't return a result from `SetAction`: it compiles, but ignores the errors. Exceptions are left to the app.
+
+Run another tool on the app's own terminal, as if it had been typed there:
+
+```csharp
+var exitCode = await new ProcessStartInfo("git", ["rebase", "-i", "main"]).RunAttached(ct);
+```
+
+Ctrl+C waits for the tool to stop, for up to System.CommandLine's `ProcessTerminationTimeout`. That is two seconds unless you raise it.
+
+Open a web address in the user's browser, or ask them to open it themselves if that fails:
+
+```csharp
+await SystemBrowser.Open(address, Console.Error, ct);
+```
+
+Offer an enum's values in lower case in help and completions:
+
+```csharp
+var format = new Option<OutputFormat>("--format").UseLowerCaseValues();
+```
 
 ## Shell Tab Completion
 

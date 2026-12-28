@@ -21,5 +21,6 @@ dotnet test --filter-class "*ReturnConversionTests"  # one class
 - `ErrorKind` is closed on purpose. New classifications belong on types derived from `Error`.
 - Returning a result must never need a cast. A new conversion gets a test in `ReturnConversionTests`, for both result types.
 - In `Wolfe.Toolbox.CommandLine`, each `Shell` subclass owns everything specific to its shell. Nothing else switches on shell names.
+- `SetResultAction` is not an overload of `SetAction`, whose own overloads would accept the lambda and ignore its errors.
 - The completion scripts are snapshot-tested, in `Completions/Snapshots`. Tests give a `CompletionEnvironment` a temporary home, and never touch the real one.
 - Every public member has an XML doc comment, and warnings are errors.
