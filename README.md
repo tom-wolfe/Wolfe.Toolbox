@@ -4,7 +4,7 @@ Small building blocks shared between projects.
 
 | Package | What it has |
 |---|---|
-| `Wolfe.Toolbox` | [Results and errors](#result-pattern), with no dependencies |
+| `Wolfe.Toolbox` | [Results and errors](#result-pattern) and [atomic file writes](#atomic-file-writes), with no dependencies |
 | `Wolfe.Toolbox.CommandLine` | [Command-line helpers](#command-line-helpers) and [shell tab completion](#shell-tab-completion), for System.CommandLine |
 | `Wolfe.Toolbox.OpenApi` | [Value objects in OpenAPI documents](#value-objects-in-openapi-documents), for ASP.NET Core |
 | `Wolfe.Toolbox.Spectre` | [Consoles and approval prompts](#spectre-consoles), for Spectre.Console |
@@ -86,6 +86,21 @@ A query of errors becomes a result with `ToErrors()`, as in `return problems.Sel
 | `Unavailable` | 503 | yes |
 
 To carry more, such as a number or a source, derive from `Error` and read it back with `errors.OfType<NumberedError>()`. Any error at all makes a result unsuccessful, so a derived type cannot stand for a warning.
+
+## Atomic File Writes
+
+Replace a file's contents so that a reader sees the old or the new, never half of them:
+
+```csharp
+using Wolfe.Toolbox.Files;
+
+File.WriteAtomic(path, json);
+await File.WriteAtomicAsync(path, bytes, ct: ct);
+```
+
+If the write fails, the old file is left as it was. The new one keeps its permissions. For a secret, pass `ownerOnly: true`, and on macOS and Linux nobody else can read it, even while it is being written.
+
+The directory must exist already. A symbolic link is replaced, not followed.
 
 ## Command-Line Helpers
 
