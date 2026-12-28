@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Wolfe.Toolbox.CommandLine</PackageId>
+    <Description>Provides extensions for System.CommandLine, including installing shell tab completion.</Description>
+    <PackageTags>commandline;cli;completion;autocomplete;tab-completion;bash;zsh;fish;powershell</PackageTags>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" />
+  </ItemGroup>
+
+</Project>

@@ -3,6 +3,7 @@
   "build": {
     "projects": [
       "src/Wolfe.Toolbox/Wolfe.Toolbox.csproj",
+      "src/Wolfe.Toolbox.CommandLine/Wolfe.Toolbox.CommandLine.csproj",
       "src/Wolfe.Toolbox.OpenApi/Wolfe.Toolbox.OpenApi.csproj"
     ]
   }
