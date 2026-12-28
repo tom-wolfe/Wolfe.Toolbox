@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Wolfe.Toolbox is a set of NuGet packages of small types shared by Tom's projects (Ritten, Wolfe.Lab). Ritten builds and releases it, as described in `ritten.json`.
+Wolfe.Toolbox is a set of NuGet packages of small building blocks shared by Tom's projects (Ritten, NSchema, Abodio, Wolfe.Lab). Ritten builds and releases it, as described in `ritten.json`.
 
 ## Commands
 
@@ -20,4 +20,6 @@ dotnet test --filter-class "*ReturnConversionTests"  # one class
 - Every package targets net10.0 and net11.0, and all share one version. `Compatibility/UnionAttribute.cs` supplies what net10.0 lacks for unions.
 - `ErrorKind` is closed on purpose. New classifications belong on types derived from `Error`.
 - Returning a result must never need a cast. A new conversion gets a test in `ReturnConversionTests`, for both result types.
+- In `Wolfe.Toolbox.CommandLine`, each `Shell` subclass owns everything specific to its shell. Nothing else switches on shell names.
+- The completion scripts are snapshot-tested, in `Completions/Snapshots`. Tests give a `CompletionEnvironment` a temporary home, and never touch the real one.
 - Every public member has an XML doc comment, and warnings are errors.

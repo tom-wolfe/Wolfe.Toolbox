@@ -5,6 +5,7 @@ Small building blocks shared between projects.
 | Package | What it has |
 |---|---|
 | `Wolfe.Toolbox` | [Results and errors](#result-pattern), with no dependencies |
+| `Wolfe.Toolbox.CommandLine` | [Shell tab completion](#shell-tab-completion), for System.CommandLine |
 | `Wolfe.Toolbox.OpenApi` | [Value objects in OpenAPI documents](#value-objects-in-openapi-documents), for ASP.NET Core |
 
 ## Result Pattern
@@ -84,6 +85,40 @@ A query of errors becomes a result with `ToErrors()`, as in `return problems.Sel
 | `Unavailable` | 503 | yes |
 
 To carry more, such as a number or a source, derive from `Error` and read it back with `errors.OfType<NumberedError>()`. Any error at all makes a result unsuccessful, so a derived type cannot stand for a warning.
+
+## Shell Tab Completion
+
+[System.CommandLine](https://github.com/dotnet/command-line-api) can suggest completions, but the shell has to be told to ask for them. `Wolfe.Toolbox.CommandLine` does that for bash, zsh, fish and PowerShell:
+
+```csharp
+using System.CommandLine;
+using Wolfe.Toolbox.CommandLine;
+using Wolfe.Toolbox.CommandLine.Completions;
+
+var root = new RootCommand().AddCompletions("my-app");
+await CompletionAutoInstall.Run("my-app", args);
+return await root.Parse(args).InvokeAsync();
+```
+
+`AddCompletions` adds the directive the scripts call back into, and a `completion` command:
+
+| Command | What it does |
+|---|---|
+| `my-app completion <shell>` | Writes the script to standard output |
+| `my-app completion install <shell>` | Installs it |
+| `my-app completion uninstall <shell>` | Removes it from everywhere it may have been installed |
+
+The script goes in a directory the shell already loads completions from, if there is one:
+
+- **fish**: `~/.config/fish/completions/`, always.
+- **bash**: the user's bash-completion directory, when the bash-completion package is present.
+- **zsh**: a writable `$fpath` directory, preferring Homebrew's `site-functions`.
+
+Otherwise, and always for PowerShell, it goes in a marked block in the shell's startup file.
+
+`CompletionAutoInstall.Run` is optional. It installs completion for the user's current shell the first time the app runs, and asks first if that means editing a startup file. It asks once per shell, never on CI or without a terminal, and never throws.
+
+The scripts ask the installed app for its candidates each time, so they never go stale.
 
 ## Value Objects in OpenAPI Documents
 

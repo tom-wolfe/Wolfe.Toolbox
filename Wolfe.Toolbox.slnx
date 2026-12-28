@@ -9,6 +9,10 @@
     <File Path="global.json" />
     <File Path="ritten.json" />
   </Folder>
+  <Folder Name="/commandline/">
+    <Project Path="src/Wolfe.Toolbox.CommandLine/Wolfe.Toolbox.CommandLine.csproj" />
+    <Project Path="tests/Wolfe.Toolbox.CommandLine.Tests/Wolfe.Toolbox.CommandLine.Tests.csproj" />
+  </Folder>
   <Folder Name="/core/">
     <Project Path="src/Wolfe.Toolbox/Wolfe.Toolbox.csproj" />
     <Project Path="tests/Wolfe.Toolbox.Tests/Wolfe.Toolbox.Tests.csproj" />
